@@ -1,0 +1,37 @@
+spring:
+  application:
+    name: typeahead
+
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/searchdb}
+    username: ${SPRING_DATASOURCE_USERNAME:user}
+    password: ${SPRING_DATASOURCE_PASSWORD:password}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+
+
+
+# Custom properties for Redis Consistent Hashing
+redis:
+  nodes:
+    - host: ${REDIS_NODE_1_HOST:localhost}
+      port: ${REDIS_NODE_1_PORT:6379}
+    - host: ${REDIS_NODE_2_HOST:localhost}
+      port: ${REDIS_NODE_2_PORT:6380}
+    - host: ${REDIS_NODE_3_HOST:localhost}
+      port: ${REDIS_NODE_3_PORT:6381}
+
+server:
+  port: 8080
+
+logging:
+  level:
+    root: INFO
+    com.example.typeahead: DEBUG
